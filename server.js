@@ -214,6 +214,12 @@ function openWindow() {
     '--disable-gpu', '--disable-background-networking', '--disable-component-update',
     '--disable-sync', '--disable-extensions', '--disable-default-apps', '--no-pings',
   ], { detached: true, stdio: 'ignore' }).unref();
+  // La ventana la dibuja Edge: sin esto, al anclarla a la barra de tareas Windows anclaría Edge.
+  // Calendario.exe le pone identidad propia (comando, ícono y nombre del calendario).
+  const lanzador = path.join(ROOT, 'Calendario.exe');
+  if (fs.existsSync(lanzador)) {
+    spawn(lanzador, ['--marcar'], { detached: true, stdio: 'ignore', windowsHide: true }).unref();
+  }
 }
 
 const server = http.createServer((req, res) => {
