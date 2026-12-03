@@ -4,3 +4,5 @@
 ventana.json
 # Configuración local del editor
 .claude/
+# Configuración local de herramientas de diseño
+.impeccable/

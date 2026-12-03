@@ -45,7 +45,7 @@ function renderBanner() {
       </div>
       ${list.map((t) => `
         <div class="decide-row">
-          <span class="emo">${PRIO[t.prio].emoji}</span>
+          ${emoHTML(t.prio)}
           <span class="decide-name">${esc(t.title)}</span>
           <span class="hint tab">pospuesta ${t.postpones}×</span>
           <span class="spacer"></span>
@@ -230,7 +230,7 @@ function cardHTML(t, { isToday, now }) {
     <div class="card prio-${t.prio}${cls}${n ? ' has-atts' : ''}" data-id="${t.id}" draggable="true" style="--atts:${Math.min(n, 4)}">
       <button class="check" data-check="${t.id}" title="Marcar como hecha">${ICON.check}</button>
       <div class="card-body">
-        <div class="card-title"><span class="emo">${PRIO[t.prio].emoji}</span>${esc(t.title)}</div>
+        <div class="card-title">${emoHTML(t.prio)}${esc(t.title)}</div>
         <div class="card-meta">${tag}${metaParts(t)}</div>
         ${n ? `<div class="card-atts">${attsHTML(t, true)}</div>` : ''}
         ${notes}${steps}
@@ -264,7 +264,7 @@ function miniHTML(t) {
       <button class="check" data-check="${t.id}" title="Marcar como hecha">${ICON.check}</button>
       ${atts}
       <span class="mini-time tab">${t.start != null ? fmtTime(t.start) : ''} · ${fmtDur(t.duration)} ${flags.join(' ')}</span>
-      <span class="mini-title"><span class="emo">${PRIO[t.prio].emoji}</span>${esc(t.title)}</span>
+      <span class="mini-title">${emoHTML(t.prio)}${esc(t.title)}</span>
     </div>`;
 }
 
@@ -307,7 +307,7 @@ function inboxItemHTML(t) {
     <div class="ib prio-${t.prio}" data-id="${t.id}" draggable="true">
       <button class="check" data-check="${t.id}" title="Marcar como hecha">${ICON.check}</button>
       <div class="ib-main">
-        <div class="ib-title"><span class="emo">${PRIO[t.prio].emoji}</span>${esc(t.title)}</div>
+        <div class="ib-title">${emoHTML(t.prio)}${esc(t.title)}</div>
         <div class="ib-meta">${meta.join('<span class="dot">·</span>')}</div>
       </div>
       ${t.attachments.length ? `<span class="ib-atts">${attsHTML(t, false, 2)}</span>` : ''}
@@ -336,7 +336,7 @@ function monthHTML() {
     const list = tasksOn(k);
     const max = 9;
     const items = list.slice(0, max).map((t) =>
-      `<div class="m-item prio-${t.prio}" data-id="${t.id}" draggable="true" title="${t.start != null ? fmtTime(t.start) + ' · ' : ''}${esc(t.title)}">${PRIO[t.prio].emoji} ${esc(t.title)}</div>`).join('');
+      `<div class="m-item prio-${t.prio}${t.seriesId ? ' rec' : ''}" data-id="${t.id}" draggable="true" title="${t.start != null ? fmtTime(t.start) + ' · ' : ''}${esc(t.title)}">${emoHTML(t.prio)}${esc(t.title)}</div>`).join('');
     const more = list.length > max ? `<div class="m-more">+${list.length - max} más</div>` : '';
     const l = dayLoad(k);
     const cls = [!sameMonth(k, ui.cursor) && 'out', k === today && 'today', k < today && 'past'].filter(Boolean).join(' ');

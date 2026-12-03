@@ -754,7 +754,7 @@ function openDone() {
           <div class="lbl">${cap(dayLabel(g.k))} · ${g.items.length}</div>
           ${g.items.map((t) => `
             <div class="done-row">
-              <span class="emo">${PRIO[t.prio].emoji}</span>
+              ${emoHTML(t.prio)}
               <span class="done-title">${esc(t.title)}</span>
               <span class="hint tab">${fmtTime(new Date(t.doneAt).getHours() * 60 + new Date(t.doneAt).getMinutes())}</span>
               <button class="btn sm" data-restore="${t.id}">Restaurar</button>

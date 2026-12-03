@@ -8,6 +8,9 @@ const PRIO = {
   med: { emoji: '⭐', label: 'Media', rank: 1 },
   low: { emoji: '💤', label: 'Baja', rank: 2 },
 };
+// En las tarjetas el emoji marca solo lo que se sale de lo normal (alta o baja):
+// la importancia media es la mayoría y no necesita marca. La barra de color la indica siempre.
+const emoHTML = (p) => (p === 'med' ? '' : `<span class="emo">${PRIO[p].emoji}</span>`);
 
 const DAYS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
 const DAYS_SHORT = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
