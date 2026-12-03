@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Calendario</title>
+  <link rel="icon" type="image/png" sizes="256x256" href="img/icono-256.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="img/icono-32.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="top">
+      <div class="top-left">
+        <div class="clock tab" id="clock"></div>
+        <div class="date-line" id="dateLine"></div>
+      </div>
+      <div class="top-right">
+        <div class="top-row">
+          <div class="seg" id="viewSeg">
+            <button data-view="day">Día</button>
+            <button data-view="week">Semana</button>
+            <button data-view="month">Mes</button>
+          </div>
+          <button class="icon-btn" id="doneBtn" title="Completadas"></button>
+          <button class="icon-btn" id="settingsBtn" title="Ajustes y ayuda"></button>
+          <button class="icon-btn" id="fullBtn" title="Pantalla completa (F11)"></button>
+        </div>
+        <div class="nav">
+          <button class="icon-btn" id="prevBtn" title="Anterior (←)"></button>
+          <button class="btn" id="todayBtn" title="Volver a hoy (T)">Hoy</button>
+          <button class="icon-btn" id="nextBtn" title="Siguiente (→)"></button>
+          <span class="view-label" id="viewLabel"></span>
+        </div>
+      </div>
+    </header>
+
+    <div class="quick">
+      <div class="quick-row">
+        <input id="quickInput" autocomplete="off" spellcheck="false"
+          placeholder="Nueva tarea" />
+        <button class="btn" id="quickMore">Más opciones</button>
+      </div>
+      <div class="quick-preview" id="quickPreview"></div>
+    </div>
+
+    <div id="banner"></div>
+    <main id="view"></main>
+  </div>
+
+  <div id="modalRoot"></div>
+  <div id="toastRoot"></div>
+
+  <script src="js/util.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/scheduler.js"></script>
+  <script src="js/parser.js"></script>
+  <script src="js/views.js"></script>
+  <script src="js/dialogs.js"></script>
+  <script src="js/drag.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

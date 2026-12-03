@@ -1,0 +1,6 @@
+# Perfil del navegador de la ventana (tiene los datos del calendario)
+.navegador/
+# Posición y tamaño de la ventana en esta PC
+ventana.json
+# Configuración local del editor
+.claude/
