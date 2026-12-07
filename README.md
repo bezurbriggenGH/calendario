@@ -4,6 +4,12 @@ Calendario de tareas para Windows, pensado para un monitor vertical. Diseño osc
 
 Cada tarea es una tarjeta con título, detalle, importancia (🔥 ⭐ 💤) y duración. Las tareas flexibles se acomodan solas en el primer hueco libre de su franja ideal; si no las tildás, pasan solas al siguiente hueco disponible.
 
+| Vista semana | Vista día |
+|---|---|
+| <img src="docs/capturas/semana.png" alt="Vista semanal con tareas que se acomodan solas"> | <img src="docs/capturas/dia.png" alt="Vista diaria con línea de tiempo por horas"> |
+
+<sub>Capturas con tareas de ejemplo.</sub>
+
 ## Funciones
 
 - Vistas **Día** (línea de tiempo por horas), **Semana** (7 días desde hoy) y **Mes**.
