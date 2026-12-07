@@ -26,7 +26,7 @@ Cada tarea es una tarjeta con título, detalle, importancia (🔥 ⭐ 💤) y du
 
 Requiere [Node.js](https://nodejs.org) y Microsoft Edge.
 
-Abrir `Calendario.exe` (o `Abrir calendario.bat`). Levanta un servidor local (solo en `127.0.0.1`) y abre la ventana del calendario. La ventana recuerda su posición y tamaño, y se puede anclar a la barra de tareas con su propio ícono.
+Abrir `Abrir calendario.bat`. La primera vez compila `Calendario.exe` y `tools/selector.exe` con el compilador de C# que trae Windows; después se puede abrir directamente `Calendario.exe`. También están ya compilados en [Releases](https://github.com/bezurbriggenGH/calendario/releases). Levanta un servidor local (solo en `127.0.0.1`) y abre la ventana del calendario. La ventana recuerda su posición y tamaño, y se puede anclar a la barra de tareas con su propio ícono.
 
 El servidor existe porque una página web no puede abrir carpetas ni conocer rutas de la PC. Solo acepta pedidos de la propia app.
 

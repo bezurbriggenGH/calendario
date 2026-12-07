@@ -2,7 +2,5 @@
 .navegador/
 # Posición y tamaño de la ventana en esta PC
 ventana.json
-# Configuración local del editor
-.claude/
-# Configuración local de herramientas de diseño
-.impeccable/
+# Ejecutables compilados (los genera "Abrir calendario.bat"; también están en Releases)
+*.exe
